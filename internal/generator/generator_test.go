@@ -32,11 +32,11 @@ func TestGenerator(t *testing.T) {
 <p>Old alert</p>
 <!-- PRERENDERED_ALERT:END -->
 
-<select id="provider-filter">
+<div id="provider-filter-menu">
 <!-- PRERENDERED_PROVIDERS:START -->
-<option>Old Provider</option>
+<label>Old Provider</label>
 <!-- PRERENDERED_PROVIDERS:END -->
-</select>
+</div>
 
 <table id="vps-table">
 <!-- PRERENDERED_ROWS:START -->
@@ -71,8 +71,8 @@ func TestGenerator(t *testing.T) {
 	if !strings.Contains(htmlStr, "Prices verified from official sources on <strong>2026-10-06</strong>") {
 		t.Errorf("Updated HTML missing alert banner. Got:\n%s", htmlStr)
 	}
-	if !strings.Contains(htmlStr, `<option value="ProviderA">ProviderA</option>`) || !strings.Contains(htmlStr, `<option value="ProviderB">ProviderB</option>`) {
-		t.Errorf("Updated HTML missing provider options. Got:\n%s", htmlStr)
+	if !strings.Contains(htmlStr, `value="ProviderA" data-filter-key="provider"><span>ProviderA</span>`) || !strings.Contains(htmlStr, `value="ProviderB" data-filter-key="provider"><span>ProviderB</span>`) {
+		t.Errorf("Updated HTML missing provider filter checkboxes. Got:\n%s", htmlStr)
 	}
 	if !strings.Contains(htmlStr, "<td>ProviderA</td>") || !strings.Contains(htmlStr, "<td>ProviderB</td>") {
 		t.Errorf("Updated HTML missing pre-rendered table rows. Got:\n%s", htmlStr)

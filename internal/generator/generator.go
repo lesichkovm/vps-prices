@@ -128,9 +128,13 @@ func (g *Generator) GenerateHTML(rates *fx.Rates) error {
 	sort.Strings(providerNames)
 
 	var providerOptsBuilder strings.Builder
-	providerOptsBuilder.WriteString("<option value=\"all\">All Providers</option>\n")
 	for _, pName := range providerNames {
-		providerOptsBuilder.WriteString(fmt.Sprintf("            <option value=\"%s\">%s</option>\n", htmlEscape(pName), htmlEscape(pName)))
+		escapedName := htmlEscape(pName)
+		providerOptsBuilder.WriteString(fmt.Sprintf(
+			"            <label class=\"dropdown-item-text d-flex align-items-center gap-2 py-1\"><input class=\"form-check-input multi-filter-option provider-filter-option mt-0\" type=\"checkbox\" value=\"%s\" data-filter-key=\"provider\"><span>%s</span></label>\n",
+			escapedName,
+			escapedName,
+		))
 	}
 	providersHTML := strings.TrimRight(providerOptsBuilder.String(), "\n")
 
