@@ -1,5 +1,5 @@
 # Research: raff_technologies
-**Date/Time (UTC):** 2026-10-08T00:00:00.000000
+**Date/Time (UTC):** 2026-12-03T00:00:00.000000
 **URL:** https://rafftechnologies.com/
 
 ## Findings
@@ -10,8 +10,8 @@ Pricing verified from official source (net of VAT, on-demand, data source: HTML)
 
 | Plan | vCPU | RAM (GB) | Disk (GB) | Price (Original) | Currency | Exchange Rate | USD Price |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Raff-2GB | 2 | 2 | 40 | $8.49 | USD | 1.00 | $8.49 |
-| Raff-4GB-2c | 2 | 4 | 80 | $13.99 | USD | 1.00 | $13.99 |
+| Raff-2GB | 2 | 2 | 40 | $26.99 | USD | 1.00 | $26.99 |
+| Raff-4GB-2c | 2 | 4 | 80 | $30.00 | USD | 1.00 | $30.00 |
 | Raff-4GB-4c | 4 | 4 | 80 | $16.99 | USD | 1.00 | $16.99 |
 | Raff-8GB-2c | 2 | 8 | 160 | $27.99 | USD | 1.00 | $27.99 |
 | Raff-8GB-4c | 4 | 8 | 160 | $30.99 | USD | 1.00 | $30.99 |
