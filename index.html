@@ -42,6 +42,18 @@
       #provider-filter {
         min-width: 180px;
       }
+      #memory-filter-button {
+        min-width: 170px;
+      }
+      #memory-filter-menu {
+        max-height: 300px;
+        min-width: 180px;
+        overflow-y: auto;
+      }
+      #memory-filter-menu label {
+        cursor: pointer;
+        user-select: none;
+      }
       #price-range {
         min-width: 220px;
       }
@@ -193,6 +205,18 @@
             <option value="eVPS">eVPS</option>
         <!-- PRERENDERED_PROVIDERS:END -->
           </select>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <span id="memory-filter-label" class="me-2 fw-bold">Memory:</span>
+          <div class="dropdown">
+            <button id="memory-filter-button" class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-labelledby="memory-filter-label memory-filter-button">
+              All memory sizes
+            </button>
+            <div id="memory-filter-menu" class="dropdown-menu p-2" aria-labelledby="memory-filter-button">
+              <div class="dropdown-item-text text-body-secondary small">Loading memory sizes...</div>
+            </div>
+          </div>
         </div>
 
         <div class="d-flex align-items-center">
@@ -1345,8 +1369,69 @@
         $select.val(currentVal);
       }
 
+      function memoryKey(value) {
+        var memory = parseFloat(value);
+        if (isNaN(memory)) return '';
+        return memory.toString();
+      }
+
+      function memoryLabel(size) {
+        var memory = parseFloat(size);
+        if (isNaN(memory)) return size;
+        return (memory % 1 === 0 ? memory.toFixed(0) : memory.toString()) + ' GB';
+      }
+
+      function getSelectedMemorySizes() {
+        return $('#memory-filter-menu input.memory-filter-option:checked').map(function () {
+          return $(this).val();
+        }).get();
+      }
+
+      function updateMemoryFilterText() {
+        var total = $('#memory-filter-menu input.memory-filter-option').length;
+        var selected = getSelectedMemorySizes();
+        var text = 'All memory sizes';
+
+        if (selected.length > 0 && selected.length < total) {
+          text = selected.length === 1 ? memoryLabel(selected[0]) : selected.length + ' memory sizes';
+        }
+
+        $('#memory-filter-button').text(text);
+      }
+
+      function populateMemoryFilter(res) {
+        var sizes = {};
+        res.forEach(function (row) {
+          var key = memoryKey(row.memory);
+          if (key) {
+            sizes[key] = true;
+          }
+        });
+
+        var sortedSizes = Object.keys(sizes).sort(function (a, b) {
+          return parseFloat(a) - parseFloat(b);
+        });
+        var previousSelections = getSelectedMemorySizes();
+        var $menu = $('#memory-filter-menu');
+        $menu.empty();
+
+        sortedSizes.forEach(function (size) {
+          var $label = $('<label></label>').addClass('dropdown-item-text d-flex align-items-center gap-2 py-1');
+          var $input = $('<input>').addClass('form-check-input memory-filter-option mt-0').attr('type', 'checkbox').val(size);
+          if ($.inArray(size, previousSelections) !== -1) {
+            $input.prop('checked', true);
+          }
+          $label.append($input);
+          $label.append($('<span></span>').text(memoryLabel(size)));
+          $menu.append($label);
+        });
+
+        updateMemoryFilterText();
+      }
+
       function responseHandler(res) {
         populateProviderFilter(res);
+        populateMemoryFilter(res);
         var targetCurrency = ($('#currency-select').val() || 'usd').toLowerCase();
         var targetRate = EXCHANGE_RATES[targetCurrency] || 1.0;
 
@@ -1458,11 +1543,17 @@
       function priceRangeCustomSearch(data, text) {
         var selectedTier = $('#price-range').val();
         var selectedProvider = $('#provider-filter').val();
+        var selectedMemorySizes = getSelectedMemorySizes();
         var searchText = text ? text.toLowerCase().trim() : '';
 
         return data.filter(function (row) {
           // Check provider match
           if (selectedProvider && selectedProvider !== 'all' && row.provider !== selectedProvider) {
+            return false;
+          }
+
+          // Check selected memory sizes
+          if (selectedMemorySizes.length > 0 && $.inArray(memoryKey(row.memory), selectedMemorySizes) === -1) {
             return false;
           }
 
@@ -1548,6 +1639,11 @@
         });
 
         $('#price-range, #provider-filter').on('change', function () {
+          $('#vps-table').bootstrapTable('refreshOptions', {});
+        });
+
+        $(document).on('change', '.memory-filter-option', function () {
+          updateMemoryFilterText();
           $('#vps-table').bootstrapTable('refreshOptions', {});
         });
       });

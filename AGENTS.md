@@ -25,7 +25,7 @@ go run ./cmd/vpsprices update --provider Linode --report report.md
 go run ./cmd/vpsprices generate
 ```
 
-No provider tokens are required. DigitalOcean, Hetzner, and IONOS use official public pricing pages instead of authenticated provider APIs or hardcoded catalogs.
+No provider tokens are required. DigitalOcean and Hetzner use official public pricing pages instead of authenticated provider APIs; IONOS is parsed from its public pricing page instead of using a hardcoded catalog.
 
 ## Verification Notes
 

@@ -62,9 +62,7 @@ Provider data sources must be official public APIs, official public bulk downloa
 
    The `--provider` flag can be repeated. Provider names are matched case-insensitively but must otherwise match the adapter's `Name()`.
 
-4. Review dry-run logs carefully. Expected non-fatal statuses include:
-   - DigitalOcean or Hetzner: skipped when tokens are absent
-   - provider fetch or parse failure: existing data preserved
+4. Review dry-run logs carefully. Provider fetch or parse failures are non-fatal: the affected provider retains its existing rows. No token-related skipped status should occur for DigitalOcean or Hetzner because both now use public sources.
 
 5. Run the real update only after the dry run is understood:
 
