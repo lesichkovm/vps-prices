@@ -24,7 +24,7 @@ Pricing verified from official source (net of VAT, on-demand, data source: HTML)
 | Raff-32GB-16c | 16 | 32 | 640 | $129.99 | USD | 1.00 | $129.99 |
 
 ## Notes
-- Region: US / Europe.
+- Region: US East.
 - VAT: Net of VAT.
 - Billing basis: Monthly on-demand.
 - Data Source Type: HTML.

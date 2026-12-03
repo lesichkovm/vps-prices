@@ -52,7 +52,7 @@ VPS pricing and plan data are automatically updated via a scheduled GitHub Actio
 
 ### How the Workflow Runs
 - **Schedule:** Runs automatically on a monthly schedule (1st of every month at 06:00 UTC) or manually via `workflow_dispatch`.
-- **Process:** The workflow fetches daily exchange rates from the ECB, queries provider APIs or public catalogs, applies safety checks, regenerates `data.json` and `research/*.md`, and opens a Pull Request on GitHub for review.
+- **Process:** The workflow fetches daily exchange rates from the ECB, queries official provider APIs, public bulk downloads, or public pricing pages, applies safety checks, regenerates `data.json` and `research/*.md`, and opens a Pull Request on GitHub for review.
 
 ### Running Locally
 To run the price updater locally:
@@ -78,8 +78,10 @@ Certain provider APIs require read-only API tokens. Set these environment variab
 
 If a token is omitted, the tool logs a warning, skips network fetching for that provider, and preserves its existing data in `data.json`.
 
-### Manual Providers
-- **Contabo:** Contabo blocks automated requests with Cloudflare anti-bot protection (HTTP 403). It is marked as a `manual` provider, meaning its data is retained from existing records until updated manually.
+### Provider Data Sources
+Providers should use official public APIs, official public bulk downloads, or official public pricing pages. Undocumented internal APIs and private data sources should not be used. If no public API exists, parse the public pricing page carefully and fail closed when the markup is ambiguous.
+
+Contabo is parsed from its public pricing page. Some networks may still receive Cloudflare challenges; when fetching or parsing fails, the updater preserves the existing Contabo records rather than emitting unverified data.
 
 ### Adding a New Provider Adapter
 To add support for a new VPS provider:
@@ -91,7 +93,7 @@ To add support for a new VPS provider:
        Fetch(ctx context.Context) ([]model.Plan, error)
    }
    ```
-3. Parse the provider's API or catalog, normalizing RAM/Disk to GB (float64 formatted string) and CPU to core count string.
+3. Parse the provider's official public API, bulk download, or pricing page, normalizing RAM/Disk to GB (float64 formatted string) and CPU to core count string.
 4. Register the new provider adapter in `internal/providers/registry.go`.
 5. Add fixture response data in `testdata/` and unit tests in `internal/providers/providers_test.go`.
 

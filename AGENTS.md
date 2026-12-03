@@ -1,0 +1,61 @@
+# Project Notes for Agents
+
+## Overview
+
+This repository is a static VPS price-comparison website plus a dependency-free Go CLI that refreshes the site's data.
+
+- `index.html` is the complete frontend. It uses Bootstrap, bootstrap-table, jQuery, and data from `data.json`.
+- `data.json` is the canonical plan dataset. Prices are stored in their original currency alongside the `currency` field; they are not pre-converted to USD in the JSON.
+- `cmd/vpsprices` provides `update`, `generate`, and `validate` subcommands.
+- `internal/providers` contains one adapter per VPS provider. Some adapters use real APIs, but many use hardcoded plan specifications with optional HTML price extraction or fallback prices.
+- `internal/runner` orchestrates concurrent provider fetches, validation safety checks, atomic writes, report generation, README FX updates, research notes, and static HTML pre-rendering.
+- `internal/fx` fetches ECB exchange rates with a public fallback API.
+- `research/` contains generated/manual provider research notes.
+- `testdata/` contains offline fixtures used by provider tests.
+
+## Common Commands
+
+```powershell
+go test ./...
+go vet ./...
+go run ./cmd/vpsprices validate
+go run ./cmd/vpsprices update --dry-run
+go run ./cmd/vpsprices update --report report.md
+go run ./cmd/vpsprices update --provider Linode --report report.md
+go run ./cmd/vpsprices generate
+```
+
+Optional provider tokens:
+
+- `HCLOUD_TOKEN` for Hetzner
+- `DIGITALOCEAN_TOKEN` for DigitalOcean
+
+Without those tokens, the corresponding providers are skipped and existing data is preserved.
+
+## Verification Notes
+
+- `go vet ./...` currently passes.
+- `go run ./cmd/vpsprices validate` currently passes.
+- On Windows with CRLF line endings in the working tree, `internal/runner/TestDataJSONByteFidelity` fails because `data.json` is compared byte-for-byte after JSON re-encoding with LF newlines. The repository blob uses LF; this is a line-ending/environment issue unless the test is intended to enforce LF checkout.
+- The GitHub workflow runs `go vet ./...`, `go test ./...`, then the updater and validation before opening an automated pull request.
+
+## Provider Adapter Conventions
+
+When adding or changing a provider:
+
+1. Use only official public APIs, official public bulk downloads, or official public pricing pages. Do not rely on undocumented/internal/non-public APIs or private data sources. If no public API exists, scrape the public pricing page carefully and fail closed when parsing is ambiguous.
+2. Implement `model.Provider` (`Name()` and `Fetch(ctx)`).
+3. Normalize memory and disk to GB strings, CPU to core-count string, and price to a two-decimal string in the original currency.
+4. Set `Currency` (`usd`, `eur`, or `gbp`) and internal metadata such as `PlanID`, `OriginalPrice`, `Region`, and `SourceURL` where available.
+5. Register it in `internal/providers/registry.go`.
+6. Also update `getSourceType` and `getProviderSlug` in `internal/runner/runner.go`, otherwise reports/research metadata will be incomplete or use generic fallbacks.
+7. Consider updating `ExpectedProviders` in `internal/validator/validator.go`.
+8. Add offline fixtures in `testdata/` and tests in `internal/providers/providers_test.go`.
+
+## Important Caveats
+
+- `VPSMart` is registered and present in `data.json`, but currently has no explicit `getSourceType` case and is absent from `ExpectedProviders` in `internal/validator`.
+- `tools/validate` is an older duplicate validator with a stale provider list and hardcoded FX rates; prefer `go run ./cmd/vpsprices validate` unless intentionally maintaining the legacy tool.
+- The update runner sorts output using the internal `USDPrice` field. Existing rows loaded from `data.json` have zero values for that internal field, so retained providers can sort before newly fetched providers even when their real prices are higher.
+- The frontend has hardcoded JavaScript exchange rates in `index.html`; the generator updates visible pre-rendered content but does not appear to rewrite those JavaScript rate constants.
+- `data.json` stores original-currency prices. Conversion to USD happens in display/reporting logic using the `currency` field.

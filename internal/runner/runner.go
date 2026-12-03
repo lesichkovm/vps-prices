@@ -32,7 +32,7 @@ func getSourceType(pName string) (string, bool, string) {
 	case "CloudFanatic":
 		return "HTML", false, ""
 	case "Contabo":
-		return "manual", false, ""
+		return "HTML", false, ""
 	case "DigitalOcean":
 		return "token API", true, "DIGITALOCEAN_TOKEN"
 	case "eVPS":

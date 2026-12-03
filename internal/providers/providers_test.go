@@ -316,6 +316,65 @@ func TestVPSMartProvider(t *testing.T) {
 	}
 }
 
+func TestContaboProvider(t *testing.T) {
+	fixture := getFixture(t, "contabo.html")
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write(fixture)
+	}))
+	defer server.Close()
+
+	client := NewHTTPClient(5 * time.Second)
+	provider := NewContaboProvider(client, server.URL)
+
+	plans, err := provider.Fetch(context.Background())
+	if err != nil {
+		t.Fatalf("Contabo Fetch error: %v", err)
+	}
+
+	if len(plans) != 2 {
+		t.Fatalf("Expected 2 Contabo Core VPS plans, got %d", len(plans))
+	}
+
+	p0 := plans[0]
+	if p0.Provider != "Contabo" || p0.Memory != "8" || p0.CPU != "4" || p0.Disk != "100" || p0.Price != "5.50" || p0.Currency != "eur" {
+		t.Errorf("Unexpected Contabo plan 0: %+v", p0)
+	}
+
+	p1 := plans[1]
+	if p1.Memory != "12" || p1.CPU != "6" || p1.Disk != "200" || p1.Price != "7.50" {
+		t.Errorf("Unexpected Contabo plan 1: %+v", p1)
+	}
+}
+
+func TestRaffProvider(t *testing.T) {
+	fixture := getFixture(t, "raff.html")
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write(fixture)
+	}))
+	defer server.Close()
+
+	client := NewHTTPClient(5 * time.Second)
+	provider := NewRaffProvider(client, server.URL)
+
+	plans, err := provider.Fetch(context.Background())
+	if err != nil {
+		t.Fatalf("Raff Fetch error: %v", err)
+	}
+
+	if len(plans) != 3 {
+		t.Fatalf("Expected 3 Raff plans, got %d", len(plans))
+	}
+
+	p0 := plans[0]
+	if p0.Provider != "Raff Technologies" || p0.Memory != "2" || p0.CPU != "1" || p0.Disk != "25" || p0.Price != "4.99" {
+		t.Errorf("Unexpected Raff plan 0: %+v", p0)
+	}
+}
+
 func TestOVHProvider(t *testing.T) {
 	fixture := getFixture(t, "ovh_vps.html")
 
