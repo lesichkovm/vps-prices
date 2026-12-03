@@ -72,6 +72,23 @@
         flex-shrink: 0;
         margin-left: 0.5rem;
       }
+      .provider-link {
+        align-items: center;
+        color: inherit;
+        display: inline-flex;
+        gap: 0.375rem;
+        text-decoration: none;
+      }
+      .provider-link:hover {
+        color: inherit;
+        text-decoration: underline;
+      }
+      .provider-favicon {
+        flex: 0 0 16px;
+        height: 16px;
+        object-fit: contain;
+        width: 16px;
+      }
     </style>
   </head>
   <body>
@@ -275,7 +292,7 @@
         class="table table-striped table-bordered table-hover">
         <thead>
           <tr>
-            <th data-field="provider" data-sortable="true">
+            <th data-field="provider" data-sortable="true" data-formatter="providerFormatter">
               Provider
             </th>
             <th data-field="memory" data-sortable="true" data-sorter="numberSorter">
@@ -1375,6 +1392,28 @@
         gbp: '£'
       };
 
+      var PROVIDER_LINKS = {
+        'AWS Lightsail': { url: 'https://aws.amazon.com/lightsail/pricing/', icon: 'assets/providers/aws-lightsail.ico' },
+        'CloudFanatic': { url: 'https://cloudfanatic.net/', icon: 'assets/providers/cloudfanatic.png' },
+        'Contabo': { url: 'https://contabo.com/en/pricing/', icon: 'assets/providers/contabo.ico' },
+        'DigitalOcean': { url: 'https://www.digitalocean.com/pricing/droplets', icon: 'assets/providers/digitalocean.ico' },
+        'Hetzner': { url: 'https://www.hetzner.com/cloud/', icon: 'assets/providers/hetzner.ico' },
+        'Hostinger': { url: 'https://www.hostinger.com/vps-hosting', icon: 'assets/providers/hostinger.ico' },
+        'IONOS': { url: 'https://www.ionos.com/servers/vps', icon: 'assets/providers/ionos.ico' },
+        'Kamatera': { url: 'https://www.kamatera.com/pricing/', icon: 'assets/providers/kamatera.png' },
+        'Linode': { url: 'https://www.linode.com/pricing/', icon: 'assets/providers/linode.ico' },
+        'Netcup': { url: 'https://www.netcup.com/en/server/vps', icon: 'assets/providers/netcup.ico' },
+        'OVH': { url: 'https://www.ovhcloud.com/en-gb/vps/', icon: 'assets/providers/ovh.ico' },
+        'RackNerd': { url: 'https://www.racknerd.com/kvm-vps', icon: 'assets/providers/racknerd.ico' },
+        'Raff Technologies': { url: 'https://rafftechnologies.com/pricing', icon: 'assets/providers/raff-technologies.ico' },
+        'Scaleway': { url: 'https://www.scaleway.com/en/pricing/virtual-instances/', icon: 'assets/providers/scaleway.ico' },
+        'UpCloud': { url: 'https://upcloud.com/pricing/', icon: 'assets/providers/upcloud.png' },
+        'VPSMart': { url: 'https://www.vps-mart.com/pricing', icon: 'assets/providers/vpsmart.png' },
+        'Vultr': { url: 'https://www.vultr.com/pricing/', icon: 'assets/providers/vultr.png' },
+        'Vultr (IPv6)': { url: 'https://www.vultr.com/pricing/', icon: 'assets/providers/vultr.png' },
+        'eVPS': { url: 'https://www.evps.net/packages', icon: 'assets/providers/evps.ico' }
+      };
+
       var MULTI_FILTERS = {
         provider: {
           menu: '#provider-filter-menu',
@@ -1454,6 +1493,39 @@
         $label.append($input);
         $label.append($('<span></span>').text(label));
         return $label;
+      }
+
+      function escapeHtml(value) {
+        return $('<div>').text(value === null || value === undefined ? '' : value.toString()).html();
+      }
+
+      function providerLinkHtml(provider) {
+        var safeProvider = escapeHtml(provider);
+        var meta = PROVIDER_LINKS[provider];
+        if (!meta) {
+          return safeProvider;
+        }
+
+        return '<a class="provider-link" href="' + meta.url + '" target="_blank" rel="noopener noreferrer" title="View provider pricing">' +
+          '<img class="provider-favicon" src="' + meta.icon + '" alt="" aria-hidden="true" loading="lazy">' +
+          '<span>' + safeProvider + '</span>' +
+          '</a>';
+      }
+
+      function providerFormatter(value) {
+        return providerLinkHtml(value);
+      }
+
+      function enhanceStaticProviderCells() {
+        $('#vps-table tbody tr').each(function () {
+          var $cell = $(this).find('td').first();
+          if (!$cell.length || $cell.find('a.provider-link').length) return;
+
+          var provider = $.trim($cell.text());
+          if (PROVIDER_LINKS[provider]) {
+            $cell.html(providerLinkHtml(provider));
+          }
+        });
       }
 
       function populateProviderFilter(res) {
@@ -1692,6 +1764,7 @@
         applyTheme(savedTheme);
         applyMode(savedMode);
         updatePriceRangeLabels();
+        enhanceStaticProviderCells();
 
         $('#theme-select').on('change', function () {
           var theme = $(this).val();
