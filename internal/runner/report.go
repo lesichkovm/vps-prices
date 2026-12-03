@@ -8,13 +8,11 @@ import (
 )
 
 type ProviderRunStatus struct {
-	Name           string
-	SourceType     string // API / token API / bulk file / HTML / manual
-	Status         string // ok / skipped / manual / failed
-	PlansCount     int
-	Message        string
-	NeedsSecrets   bool
-	SecretName     string
+	Name       string
+	SourceType string // API / bulk file / HTML / public data / manual
+	Status     string // ok / skipped / manual / failed
+	PlansCount int
+	Message    string
 }
 
 type LargePriceChange struct {
@@ -26,14 +24,14 @@ type LargePriceChange struct {
 }
 
 type RunReport struct {
-	Date              string
-	Rates             *fx.Rates
-	Providers         []ProviderRunStatus
-	PlansAdded        int
-	PlansUpdated      int
-	PlansRemoved      int
-	LargeChanges      []LargePriceChange
-	Warnings          []string
+	Date         string
+	Rates        *fx.Rates
+	Providers    []ProviderRunStatus
+	PlansAdded   int
+	PlansUpdated int
+	PlansRemoved int
+	LargeChanges []LargePriceChange
+	Warnings     []string
 }
 
 func GenerateReportMarkdown(report RunReport) string {

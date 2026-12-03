@@ -71,17 +71,13 @@ go run ./cmd/vpsprices update --provider Linode --report report.md
 go run ./cmd/vpsprices validate
 ```
 
-### Optional Secrets
-Certain provider APIs require read-only API tokens. Set these environment variables locally or as GitHub repository secrets:
-- `HCLOUD_TOKEN`: Read-only token for Hetzner Cloud API (`https://api.hetzner.cloud/v1/server_types`).
-- `DIGITALOCEAN_TOKEN`: Read-only token for DigitalOcean API (`https://api.digitalocean.com/v2/sizes`).
-
-If a token is omitted, the tool logs a warning, skips network fetching for that provider, and preserves its existing data in `data.json`.
+### Secrets
+No provider secrets are required. DigitalOcean and Hetzner are read from their public pricing pages rather than authenticated provider APIs.
 
 ### Provider Data Sources
-Providers should use official public APIs, official public bulk downloads, or official public pricing pages. Undocumented internal APIs and private data sources should not be used. If no public API exists, parse the public pricing page carefully and fail closed when the markup is ambiguous.
+Providers should use official public APIs, official public bulk downloads, or official public pricing pages. Undocumented internal APIs and private data sources should not be used. If no public API exists, parse the public pricing page carefully and fail closed when the markup is ambiguous. The dataset compares published list prices and does not represent real-time stock or orderability.
 
-Contabo is parsed from its public pricing page. Some networks may still receive Cloudflare challenges; when fetching or parsing fails, the updater preserves the existing Contabo records rather than emitting unverified data.
+Contabo, DigitalOcean, Hetzner, and IONOS are parsed from their public pricing pages. Hetzner's public HTML is cross-checked against the public pricing data embedded by the same official site so server-only Nuremberg prices can be separated from the IPv4-inclusive card prices. Some networks may still receive bot-protection challenges; when fetching or parsing fails, the updater preserves the existing records rather than emitting unverified data.
 
 ### Adding a New Provider Adapter
 To add support for a new VPS provider:

@@ -44,6 +44,7 @@ func main() {
 		timeout := cmd.Duration("timeout", 3*time.Minute, "Operation timeout")
 		verbose := cmd.Bool("verbose", false, "Enable verbose logging")
 		reportPath := cmd.String("report", "", "Path to write machine-readable Markdown report")
+		allowPlanDrop := cmd.Bool("allow-plan-drop", false, "Allow intentionally verified provider catalog reductions over 30 percent")
 		var selectedProviders arrayFlags
 		cmd.Var(&selectedProviders, "provider", "Filter by provider name (can be repeated)")
 
@@ -57,10 +58,11 @@ func main() {
 		slog.SetDefault(logger)
 
 		opts := runner.UpdateOptions{
-			DryRun:     *dryRun,
-			Timeout:    *timeout,
-			ReportPath: *reportPath,
-			Providers:  selectedProviders,
+			DryRun:        *dryRun,
+			Timeout:       *timeout,
+			ReportPath:    *reportPath,
+			Providers:     selectedProviders,
+			AllowPlanDrop: *allowPlanDrop,
 		}
 
 		if err := runner.RunUpdate(ctx, opts); err != nil {

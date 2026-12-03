@@ -13,15 +13,15 @@ This project uses a Go CLI to refresh `data.json`, pre-render parts of `index.ht
 - `data.json` stores prices in their **original currency** plus a `currency` field. Do not convert stored prices to USD unless intentionally migrating the schema.
 - USD conversion happens in display/reporting logic. Internal fields such as `USDPrice`, `OriginalPrice`, `PlanID`, `Region`, and `SourceURL` are not serialized.
 - Provider fetching is concurrent, but failures are non-fatal: failed, skipped, or manual providers retain their existing rows.
-- Contabo is parsed from its public pricing page. Hetzner and DigitalOcean require `HCLOUD_TOKEN` and `DIGITALOCEAN_TOKEN`; without them they are skipped.
+- Contabo, DigitalOcean, Hetzner, and IONOS are parsed from their public pricing pages and do not require provider tokens. Hetzner HTML is cross-checked against public pricing data embedded by the official Hetzner site to derive server-only NBG1 prices excluding IPv4.
 - Many HTML providers use hardcoded plan specs with optional price extraction or fallback prices. Inspect the adapter before assuming data is fully live-scraped.
 
 ## Provider reliability quick reference
 
-- **API/bulk-data backed:** AWS Lightsail (bulk file, but accepted monthly prices are hardcoded), DigitalOcean and Hetzner (token APIs), Linode, Vultr.
+- **API/bulk-data backed:** AWS Lightsail (bulk file, but accepted monthly prices are hardcoded), Linode, Vultr.
 - **HTML-assisted hardcoded catalogs:** CloudFanatic, eVPS, OVH, Scaleway, VPSMart.
-- **Live HTML table extraction:** Contabo and Raff Technologies. They fail closed when pricing data cannot be parsed and cross-checked.
-- **Static hardcoded catalogs:** Hostinger, IONOS, Kamatera, Netcup, RackNerd, UpCloud. These fetch a page but ignore the response.
+- **Live HTML table extraction:** Contabo, DigitalOcean, IONOS, and Raff Technologies. Hetzner uses live HTML cross-checked with embedded public pricing data. They fail closed when pricing data cannot be parsed.
+- **Static hardcoded catalogs:** Hostinger, Kamatera, Netcup, RackNerd, UpCloud. These fetch a page but ignore the response.
 - **Manual:** none currently.
 
 Treat fallback/static providers as manually maintained data, not proof that current live pricing was verified.
@@ -98,7 +98,7 @@ Provider data sources must be official public APIs, official public bulk downloa
 
 ## Safety checks and review rules
 
-The runner rejects a provider update when fetched data has zero/invalid specs, duplicate plan keys, zero plans, or a plan-count drop greater than 30%. Do not bypass these checks without understanding why they triggered.
+The runner rejects a provider update when fetched data has zero/invalid specs, duplicate plan keys, zero plans, or a plan-count drop greater than 30%. Do not bypass these checks without understanding why they triggered. If a provider intentionally discontinued plans and the replacement catalog has been manually verified, use `update --allow-plan-drop` for that reviewed one-off update.
 
 Scrutinize any report entries with price movements over 50%. Confirm them against the provider source before accepting.
 

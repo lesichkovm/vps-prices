@@ -19,50 +19,25 @@ import (
 )
 
 type UpdateOptions struct {
-	DryRun     bool
-	Timeout    time.Duration
-	ReportPath string
-	Providers  []string
+	DryRun        bool
+	Timeout       time.Duration
+	ReportPath    string
+	Providers     []string
+	AllowPlanDrop bool
 }
 
-func getSourceType(pName string) (string, bool, string) {
+func getSourceType(pName string) string {
 	switch pName {
 	case "AWS Lightsail":
-		return "bulk file", false, ""
-	case "CloudFanatic":
-		return "HTML", false, ""
-	case "Contabo":
-		return "HTML", false, ""
-	case "DigitalOcean":
-		return "token API", true, "DIGITALOCEAN_TOKEN"
-	case "eVPS":
-		return "HTML", false, ""
+		return "bulk file"
+	case "Linode", "OVH", "Scaleway", "Vultr":
+		return "API"
 	case "Hetzner":
-		return "token API", true, "HCLOUD_TOKEN"
-	case "Hostinger":
-		return "HTML", false, ""
-	case "IONOS":
-		return "HTML", false, ""
-	case "Kamatera":
-		return "HTML", false, ""
-	case "Linode":
-		return "API", false, ""
-	case "Netcup":
-		return "HTML", false, ""
-	case "OVH":
-		return "API", false, ""
-	case "RackNerd":
-		return "HTML", false, ""
-	case "Raff Technologies":
-		return "HTML", false, ""
-	case "Scaleway":
-		return "API", false, ""
-	case "UpCloud":
-		return "HTML", false, ""
-	case "Vultr":
-		return "API", false, ""
+		return "HTML / public data"
+	case "CloudFanatic", "Contabo", "DigitalOcean", "eVPS", "Hostinger", "IONOS", "Kamatera", "Netcup", "RackNerd", "Raff Technologies", "UpCloud":
+		return "HTML"
 	default:
-		return "API / HTML", false, ""
+		return "API / HTML"
 	}
 }
 
@@ -183,7 +158,7 @@ func RunUpdate(ctx context.Context, opts UpdateOptions) error {
 		go func() {
 			defer wg.Done()
 			for p := range jobs {
-				res := fetchAndValidateProvider(ctx, p, existingMap[p.Name()], rates)
+				res := fetchAndValidateProvider(ctx, p, existingMap[p.Name()], rates, opts.AllowPlanDrop)
 				results <- res
 			}
 		}()
@@ -269,24 +244,14 @@ func RunUpdate(ctx context.Context, opts UpdateOptions) error {
 	return nil
 }
 
-func fetchAndValidateProvider(ctx context.Context, p model.Provider, oldPlans []model.Plan, rates *fx.Rates) providerResult {
+func fetchAndValidateProvider(ctx context.Context, p model.Provider, oldPlans []model.Plan, rates *fx.Rates, allowPlanDrop bool) providerResult {
 	pName := p.Name()
-	sourceType, needsSec, secName := getSourceType(pName)
-
 	status := ProviderRunStatus{
-		Name:         pName,
-		SourceType:   sourceType,
-		NeedsSecrets: needsSec,
-		SecretName:   secName,
+		Name:       pName,
+		SourceType: getSourceType(pName),
 	}
 
 	fetched, err := p.Fetch(ctx)
-
-	if errors.Is(err, providers.ErrTokenMissing) {
-		status.Status = "skipped"
-		status.Message = fmt.Sprintf("Skipped: %s secret not provided", secName)
-		return providerResult{ProviderName: pName, Status: status, Failed: true, Warnings: []string{status.Message}}
-	}
 
 	if errors.Is(err, providers.ErrManualProvider) {
 		status.Status = "manual"
@@ -310,7 +275,7 @@ func fetchAndValidateProvider(ctx context.Context, p model.Provider, oldPlans []
 	// Safety Guard 2: Drop > 30% check
 	if len(oldPlans) > 0 {
 		dropRatio := float64(len(oldPlans)-len(fetched)) / float64(len(oldPlans))
-		if dropRatio > 0.30 {
+		if dropRatio > 0.30 && !allowPlanDrop {
 			status.Status = "failed"
 			status.Message = fmt.Sprintf("Safety check failed: plan count dropped by %.1f%% (%d -> %d)", dropRatio*100, len(oldPlans), len(fetched))
 			return providerResult{ProviderName: pName, Status: status, Failed: true, Warnings: []string{status.Message}}
@@ -425,19 +390,32 @@ func updateResearchNote(pName, dateStr string, rates *fx.Rates, plans []model.Pl
 	slug := getProviderSlug(pName)
 	path := FindResearchFile(slug)
 
-	sourceType, _, _ := getSourceType(pName)
+	sourceType := getSourceType(pName)
 
-	var url string
-	if len(plans) > 0 && plans[0].SourceURL != "" {
-		url = plans[0].SourceURL
-	} else {
-		url = "https://www.google.com/"
+	urls := make([]string, 0, 1)
+	seenURLs := make(map[string]bool)
+	for _, plan := range plans {
+		if plan.SourceURL != "" && !seenURLs[plan.SourceURL] {
+			seenURLs[plan.SourceURL] = true
+			urls = append(urls, plan.SourceURL)
+		}
+	}
+	if len(urls) == 0 {
+		urls = append(urls, "https://www.google.com/")
 	}
 
 	var sb strings.Builder
 	sb.WriteString(fmt.Sprintf("# Research: %s\n", slug))
 	sb.WriteString(fmt.Sprintf("**Date/Time (UTC):** %sT00:00:00.000000\n", dateStr))
-	sb.WriteString(fmt.Sprintf("**URL:** %s\n\n", url))
+	if len(urls) == 1 {
+		sb.WriteString(fmt.Sprintf("**URL:** %s\n\n", urls[0]))
+	} else {
+		sb.WriteString("**URLs:**\n")
+		for _, url := range urls {
+			sb.WriteString(fmt.Sprintf("- %s\n", url))
+		}
+		sb.WriteString("\n")
+	}
 
 	sb.WriteString("## Findings\n\n")
 	sb.WriteString(fmt.Sprintf("Pricing verified from official source (net of VAT, on-demand, data source: %s).\n\n", sourceType))

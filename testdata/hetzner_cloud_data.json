@@ -1,0 +1,16 @@
+{
+  "Matrix": {
+    "Shared - Regular Performance": {
+      "CPX02": {"locations": {"NBG1": {"EUR": {"price": "5.99"}}}},
+      "CPX12": {"locations": {"NBG1": {"EUR": {"price": "11.49"}}}},
+      "CPX22": {"locations": {"NBG1": {"EUR": {"price": "19.49"}}}},
+      "CPX32": {"locations": {"NBG1": {"EUR": {"price": "35.49"}}}},
+      "CPX42": {"locations": {"NBG1": {"EUR": {"price": "69.49"}}}},
+      "CPX52": {"locations": {"NBG1": {"EUR": {"price": "100.49"}}}},
+      "CPX62": {"locations": {"NBG1": {"EUR": {"price": "129.99"}}}}
+    }
+  },
+  "IP": {
+    "EUR": {"price": 0.5}
+  }
+}

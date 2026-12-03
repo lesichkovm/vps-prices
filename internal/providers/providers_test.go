@@ -103,39 +103,67 @@ func TestAWSLightsailProvider(t *testing.T) {
 }
 
 func TestHetznerProvider(t *testing.T) {
-	fixture := getFixture(t, "hetzner_server_types.json")
+	regularFixture := getFixture(t, "hetzner_regular_performance.html")
+	costFixture := getFixture(t, "hetzner_cost_optimized.html")
+	dataFixture := getFixture(t, "hetzner_cloud_data.json")
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write(fixture)
+		switch r.URL.Path {
+		case "/regular":
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write(regularFixture)
+		case "/cost":
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write(costFixture)
+		case "/data":
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write(dataFixture)
+		default:
+			http.NotFound(w, r)
+		}
 	}))
 	defer server.Close()
 
-	t.Setenv("HCLOUD_TOKEN", "dummy-token")
-
 	client := NewHTTPClient(5 * time.Second)
-	provider := NewHetznerProvider(client, server.URL)
+	provider := NewHetznerProvider(client, server.URL+"/regular", server.URL+"/cost", server.URL+"/data")
 
 	plans, err := provider.Fetch(context.Background())
 	if err != nil {
 		t.Fatalf("Hetzner Fetch error: %v", err)
 	}
 
-	if len(plans) != 2 {
-		t.Fatalf("Expected 2 Hetzner plans, got %d", len(plans))
+	if len(plans) != 11 {
+		t.Fatalf("Expected 11 shared x86 Hetzner plans, got %d", len(plans))
+	}
+
+	p0 := plans[0]
+	if p0.Provider != "Hetzner" || p0.PlanID != "CX23" || p0.Memory != "4" || p0.CPU != "2" || p0.Disk != "40" || p0.Price != "5.49" || p0.Currency != "eur" {
+		t.Errorf("Unexpected Hetzner plan 0: %+v", p0)
+	}
+	p6 := plans[6]
+	if p6.PlanID != "CPX22" || p6.Memory != "4" || p6.CPU != "2" || p6.Disk != "80" || p6.Price != "19.49" {
+		t.Errorf("Unexpected Hetzner plan 6: %+v", p6)
+	}
+	p10 := plans[10]
+	if p10.PlanID != "CPX62" || p10.Memory != "32" || p10.CPU != "16" || p10.Disk != "640" || p10.Price != "129.99" {
+		t.Errorf("Unexpected Hetzner plan 10: %+v", p10)
+	}
+}
+
+func TestHetznerProviderRejectsMissingTable(t *testing.T) {
+	if _, err := parseHetznerRegularPerformancePlans("<html><body></body></html>", "https://example.com", 0.5, nil); err == nil {
+		t.Fatal("Expected Hetzner parser to reject missing pricing rows")
 	}
 }
 
 func TestDigitalOceanProvider(t *testing.T) {
-	fixture := getFixture(t, "digitalocean_sizes.json")
+	fixture := getFixture(t, "digitalocean_droplets.html")
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Content-Type", "text/html")
 		_, _ = w.Write(fixture)
 	}))
 	defer server.Close()
-
-	t.Setenv("DIGITALOCEAN_TOKEN", "dummy-token")
 
 	client := NewHTTPClient(5 * time.Second)
 	provider := NewDigitalOceanProvider(client, server.URL)
@@ -145,8 +173,23 @@ func TestDigitalOceanProvider(t *testing.T) {
 		t.Fatalf("DigitalOcean Fetch error: %v", err)
 	}
 
-	if len(plans) != 2 {
-		t.Fatalf("Expected 2 DigitalOcean plans, got %d", len(plans))
+	if len(plans) != 7 {
+		t.Fatalf("Expected 7 DigitalOcean plans, got %d", len(plans))
+	}
+
+	p0 := plans[0]
+	if p0.Provider != "DigitalOcean" || p0.PlanID != "s-1vcpu-512mb-10gb" || p0.Memory != "0.5" || p0.CPU != "1" || p0.Disk != "10" || p0.Price != "4.00" || p0.Currency != "usd" {
+		t.Errorf("Unexpected DigitalOcean plan 0: %+v", p0)
+	}
+	p3 := plans[3]
+	if p3.PlanID != "s-2vcpu-2gb" || p3.Memory != "2" || p3.CPU != "2" || p3.Disk != "60" || p3.Price != "18.00" {
+		t.Errorf("Unexpected DigitalOcean plan 3: %+v", p3)
+	}
+}
+
+func TestDigitalOceanProviderRejectsMissingTable(t *testing.T) {
+	if _, err := parseDigitalOceanDropletPlans("<html><body></body></html>", "https://example.com"); err == nil {
+		t.Fatal("Expected DigitalOcean parser to reject a missing Basic Droplets section")
 	}
 }
 
@@ -219,8 +262,23 @@ func TestIONOSProvider(t *testing.T) {
 		t.Fatalf("IONOS Fetch error: %v", err)
 	}
 
-	if len(plans) != 6 {
-		t.Fatalf("Expected 6 IONOS plans, got %d", len(plans))
+	if len(plans) != 4 {
+		t.Fatalf("Expected 4 IONOS plans, got %d", len(plans))
+	}
+
+	p0 := plans[0]
+	if p0.Provider != "IONOS" || p0.PlanID != "VPS S+" || p0.Memory != "2" || p0.CPU != "1" || p0.Disk != "60" || p0.Price != "6.00" || p0.Currency != "usd" {
+		t.Errorf("Unexpected IONOS plan 0: %+v", p0)
+	}
+	p3 := plans[3]
+	if p3.PlanID != "VPS XL+" || p3.Memory != "16" || p3.CPU != "8" || p3.Disk != "480" || p3.Price != "47.00" {
+		t.Errorf("Unexpected IONOS plan 3: %+v", p3)
+	}
+}
+
+func TestIONOSProviderRejectsMissingCards(t *testing.T) {
+	if _, err := parseIONOSVPSPlans("<html><body></body></html>", "https://example.com"); err == nil {
+		t.Fatal("Expected IONOS parser to reject missing VPS+ cards")
 	}
 }
 

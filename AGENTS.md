@@ -25,12 +25,7 @@ go run ./cmd/vpsprices update --provider Linode --report report.md
 go run ./cmd/vpsprices generate
 ```
 
-Optional provider tokens:
-
-- `HCLOUD_TOKEN` for Hetzner
-- `DIGITALOCEAN_TOKEN` for DigitalOcean
-
-Without those tokens, the corresponding providers are skipped and existing data is preserved.
+No provider tokens are required. DigitalOcean, Hetzner, and IONOS use official public pricing pages instead of authenticated provider APIs or hardcoded catalogs.
 
 ## Verification Notes
 
