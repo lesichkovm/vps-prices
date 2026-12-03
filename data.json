@@ -1,41 +1,5 @@
 [
   {
-    "provider": "Contabo",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "50",
-    "price": "5.99",
-    "currency": "eur",
-    "updated_at": "2026-08-16"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "16",
-    "cpu": "6",
-    "disk": "100",
-    "price": "10.49",
-    "currency": "eur",
-    "updated_at": "2026-08-16"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "30",
-    "cpu": "8",
-    "disk": "200",
-    "price": "17.49",
-    "currency": "eur",
-    "updated_at": "2026-08-16"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "60",
-    "cpu": "10",
-    "disk": "400",
-    "price": "31.49",
-    "currency": "eur",
-    "updated_at": "2026-08-16"
-  },
-  {
     "provider": "DigitalOcean",
     "memory": "0.5",
     "cpu": "1",
@@ -252,6 +216,15 @@
     "updated_at": "2026-12-03"
   },
   {
+    "provider": "Raff Technologies",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "25",
+    "price": "4.99",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
     "provider": "AWS Lightsail",
     "memory": "0.5",
     "cpu": "2",
@@ -297,6 +270,15 @@
     "updated_at": "2026-12-03"
   },
   {
+    "provider": "Contabo",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "100",
+    "price": "5.50",
+    "currency": "eur",
+    "updated_at": "2026-12-03"
+  },
+  {
     "provider": "IONOS",
     "memory": "2",
     "cpu": "2",
@@ -311,6 +293,15 @@
     "cpu": "1",
     "disk": "20",
     "price": "6.00",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "25",
+    "price": "6.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -369,6 +360,15 @@
     "updated_at": "2026-12-03"
   },
   {
+    "provider": "Contabo",
+    "memory": "12",
+    "cpu": "6",
+    "disk": "200",
+    "price": "7.50",
+    "currency": "eur",
+    "updated_at": "2026-12-03"
+  },
+  {
     "provider": "OVH",
     "memory": "8",
     "cpu": "4",
@@ -392,6 +392,15 @@
     "cpu": "2",
     "disk": "30",
     "price": "9.00",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "30",
+    "price": "9.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -495,12 +504,30 @@
     "updated_at": "2026-12-03"
   },
   {
+    "provider": "Raff Technologies",
+    "memory": "4",
+    "cpu": "4",
+    "disk": "35",
+    "price": "13.99",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
     "provider": "Vultr",
     "memory": "2",
     "cpu": "2",
     "disk": "65",
     "price": "15.00",
     "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "24",
+    "cpu": "8",
+    "disk": "300",
+    "price": "14.00",
+    "currency": "eur",
     "updated_at": "2026-12-03"
   },
   {
@@ -514,9 +541,9 @@
   },
   {
     "provider": "Raff Technologies",
-    "memory": "4",
-    "cpu": "4",
-    "disk": "80",
+    "memory": "8",
+    "cpu": "2",
+    "disk": "40",
     "price": "16.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
@@ -563,6 +590,15 @@
     "cpu": "1",
     "disk": "50",
     "price": "19.49",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "50",
+    "price": "19.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -675,12 +711,12 @@
     "updated_at": "2026-12-03"
   },
   {
-    "provider": "Raff Technologies",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "40",
-    "price": "26.99",
-    "currency": "usd",
+    "provider": "Contabo",
+    "memory": "48",
+    "cpu": "12",
+    "disk": "400",
+    "price": "25.00",
+    "currency": "eur",
     "updated_at": "2026-12-03"
   },
   {
@@ -704,8 +740,8 @@
   {
     "provider": "Raff Technologies",
     "memory": "8",
-    "cpu": "2",
-    "disk": "160",
+    "cpu": "8",
+    "disk": "60",
     "price": "27.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
@@ -730,19 +766,10 @@
   },
   {
     "provider": "Raff Technologies",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "30.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "8",
+    "memory": "16",
     "cpu": "4",
-    "disk": "160",
-    "price": "30.99",
+    "disk": "70",
+    "price": "31.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -784,10 +811,10 @@
   },
   {
     "provider": "Raff Technologies",
-    "memory": "8",
+    "memory": "16",
     "cpu": "8",
-    "disk": "160",
-    "price": "37.99",
+    "disk": "80",
+    "price": "39.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -807,6 +834,15 @@
     "disk": "160",
     "price": "40.00",
     "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "64",
+    "cpu": "16",
+    "disk": "500",
+    "price": "37.00",
+    "currency": "eur",
     "updated_at": "2026-12-03"
   },
   {
@@ -891,12 +927,12 @@
     "updated_at": "2026-12-03"
   },
   {
-    "provider": "Raff Technologies",
-    "memory": "16",
-    "cpu": "4",
-    "disk": "320",
-    "price": "52.99",
-    "currency": "usd",
+    "provider": "Contabo",
+    "memory": "96",
+    "cpu": "18",
+    "disk": "600",
+    "price": "49.00",
+    "currency": "eur",
     "updated_at": "2026-12-03"
   },
   {
@@ -905,15 +941,6 @@
     "cpu": "7",
     "disk": "300",
     "price": "55.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "320",
-    "price": "59.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -936,20 +963,29 @@
     "updated_at": "2026-12-03"
   },
   {
-    "provider": "Hostinger",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "400",
-    "price": "73.99",
+    "provider": "Raff Technologies",
+    "memory": "24",
+    "cpu": "12",
+    "disk": "120",
+    "price": "69.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
   {
     "provider": "Raff Technologies",
-    "memory": "16",
-    "cpu": "16",
-    "disk": "320",
-    "price": "75.99",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "120",
+    "price": "69.99",
+    "currency": "usd",
+    "updated_at": "2026-12-03"
+  },
+  {
+    "provider": "Hostinger",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "400",
+    "price": "73.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -991,10 +1027,10 @@
   },
   {
     "provider": "Raff Technologies",
-    "memory": "24",
-    "cpu": "12",
-    "disk": "480",
-    "price": "90.99",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "160",
+    "price": "89.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },
@@ -1022,24 +1058,6 @@
     "cpu": "6",
     "disk": "320",
     "price": "104.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "640",
-    "price": "115.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "640",
-    "price": "129.99",
     "currency": "usd",
     "updated_at": "2026-12-03"
   },

@@ -1,6 +1,6 @@
 # Research: raff_technologies
 **Date/Time (UTC):** 2026-12-03T00:00:00.000000
-**URL:** https://rafftechnologies.com/
+**URL:** https://rafftechnologies.com/pricing
 
 ## Findings
 
@@ -10,18 +10,18 @@ Pricing verified from official source (net of VAT, on-demand, data source: HTML)
 
 | Plan | vCPU | RAM (GB) | Disk (GB) | Price (Original) | Currency | Exchange Rate | USD Price |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Raff-2GB | 2 | 2 | 40 | $26.99 | USD | 1.00 | $26.99 |
-| Raff-4GB-2c | 2 | 4 | 80 | $30.00 | USD | 1.00 | $30.00 |
-| Raff-4GB-4c | 4 | 4 | 80 | $16.99 | USD | 1.00 | $16.99 |
-| Raff-8GB-2c | 2 | 8 | 160 | $27.99 | USD | 1.00 | $27.99 |
-| Raff-8GB-4c | 4 | 8 | 160 | $30.99 | USD | 1.00 | $30.99 |
-| Raff-8GB-8c | 8 | 8 | 160 | $37.99 | USD | 1.00 | $37.99 |
-| Raff-16GB-4c | 4 | 16 | 320 | $52.99 | USD | 1.00 | $52.99 |
-| Raff-16GB-8c | 8 | 16 | 320 | $59.99 | USD | 1.00 | $59.99 |
-| Raff-16GB-16c | 16 | 16 | 320 | $75.99 | USD | 1.00 | $75.99 |
-| Raff-24GB | 12 | 24 | 480 | $90.99 | USD | 1.00 | $90.99 |
-| Raff-32GB-8c | 8 | 32 | 640 | $115.99 | USD | 1.00 | $115.99 |
-| Raff-32GB-16c | 16 | 32 | 640 | $129.99 | USD | 1.00 | $129.99 |
+| Raff-CO-1vCPU-2GB | 1 | 2 | 25 | $4.99 | USD | 1.00 | $4.99 |
+| Raff-CO-2vCPU-2GB | 2 | 2 | 25 | $6.99 | USD | 1.00 | $6.99 |
+| Raff-CO-2vCPU-4GB | 2 | 4 | 30 | $9.99 | USD | 1.00 | $9.99 |
+| Raff-CO-4vCPU-4GB | 4 | 4 | 35 | $13.99 | USD | 1.00 | $13.99 |
+| Raff-CO-2vCPU-8GB | 2 | 8 | 40 | $16.99 | USD | 1.00 | $16.99 |
+| Raff-CO-4vCPU-8GB | 4 | 8 | 50 | $19.99 | USD | 1.00 | $19.99 |
+| Raff-CO-8vCPU-8GB | 8 | 8 | 60 | $27.99 | USD | 1.00 | $27.99 |
+| Raff-CO-4vCPU-16GB | 4 | 16 | 70 | $31.99 | USD | 1.00 | $31.99 |
+| Raff-CO-8vCPU-16GB | 8 | 16 | 80 | $39.99 | USD | 1.00 | $39.99 |
+| Raff-CO-12vCPU-24GB | 12 | 24 | 120 | $69.99 | USD | 1.00 | $69.99 |
+| Raff-CO-8vCPU-32GB | 8 | 32 | 120 | $69.99 | USD | 1.00 | $69.99 |
+| Raff-CO-16vCPU-32GB | 16 | 32 | 160 | $89.99 | USD | 1.00 | $89.99 |
 
 ## Notes
 - Region: US East.
