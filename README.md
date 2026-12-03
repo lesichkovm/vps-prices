@@ -98,6 +98,7 @@ To add support for a new VPS provider:
 - `cmd/vpsprices/`: Entry point for the Go CLI (`update` and `validate` commands).
 - `internal/`: Core logic including FX rate fetching, provider adapters, worker pool runner, and validation safety guards.
 - `index.html`: Interactive Bootstrap Table interface with price tier filtering and search capabilities.
+- `self-host.html`: Guide to easy self-hosted deployment platforms, container managers, and home server tools.
 - `data.json`: Structured database containing VPS provider plans, CPU cores, RAM, storage size, and monthly pricing in USD.
 - `research/`: Markdown records documenting verification dates, pricing tables, and links for each provider.
 - `testdata/`: Offline fixture files for testing provider adapters.

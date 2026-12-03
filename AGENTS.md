@@ -4,11 +4,13 @@
 
 This repository is a static VPS price-comparison website plus a dependency-free Go CLI that refreshes the site's data.
 
-- `index.html` is the complete frontend. It uses Bootstrap, bootstrap-table, jQuery, and data from `data.json`.
+- `index.html` is the main VPS comparison frontend. It uses Bootstrap, bootstrap-table, jQuery, and data from `data.json`.
+- `self-host.html` is a manually maintained companion page listing self-hosted deployment platforms, container managers, and home-server tools. It is not generated from `data.json`.
 - `data.json` is the canonical plan dataset. Prices are stored in their original currency alongside the `currency` field; they are not pre-converted to USD in the JSON.
 - `cmd/vpsprices` provides `update`, `generate`, and `validate` subcommands.
 - `internal/providers` contains one adapter per VPS provider. Some adapters use real APIs, but many use hardcoded plan specifications with optional HTML price extraction or fallback prices.
 - `internal/runner` orchestrates concurrent provider fetches, validation safety checks, atomic writes, report generation, README FX updates, research notes, and static HTML pre-rendering.
+- `internal/generator` rewrites only the marked pre-rendered sections of `index.html` and writes sitemap entries for both public pages.
 - `internal/fx` fetches ECB exchange rates with a public fallback API.
 - `research/` contains generated/manual provider research notes.
 - `testdata/` contains offline fixtures used by provider tests.

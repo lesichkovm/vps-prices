@@ -189,9 +189,15 @@ func (g *Generator) GenerateSitemap() error {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vpsprices.lesichkov.co.uk/</loc>
-    <lastmod>%s</lastmod>
+    <lastmod>%[1]s</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://vpsprices.lesichkov.co.uk/self-host.html</loc>
+    <lastmod>%[1]s</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
 `, latestDate)

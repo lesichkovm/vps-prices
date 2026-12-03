@@ -87,7 +87,7 @@ func TestGenerator(t *testing.T) {
 		t.Fatalf("Failed to read sitemap.xml: %v", err)
 	}
 	sitemapStr := string(sitemapContent)
-	if !strings.Contains(sitemapStr, "<lastmod>2026-10-06</lastmod>") || !strings.Contains(sitemapStr, "https://vpsprices.lesichkov.co.uk/") {
+	if !strings.Contains(sitemapStr, "<lastmod>2026-10-06</lastmod>") || !strings.Contains(sitemapStr, "https://vpsprices.lesichkov.co.uk/") || !strings.Contains(sitemapStr, "https://vpsprices.lesichkov.co.uk/self-host.html") {
 		t.Errorf("Sitemap incorrect. Got:\n%s", sitemapStr)
 	}
 }
