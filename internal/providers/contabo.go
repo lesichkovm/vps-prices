@@ -95,18 +95,20 @@ func parseContaboPricingPlans(htmlContent, sourceURL string) ([]model.Plan, erro
 			return nil, fmt.Errorf("storage not found for %s", name)
 		}
 
-		var sortPrices map[string]int64
+		var sortPrices map[string]float64
 		if err := json.Unmarshal([]byte(htmlpkg.UnescapeString(sortPriceMatch[1])), &sortPrices); err != nil {
 			return nil, fmt.Errorf("parsing sort prices for %s: %w", name, err)
 		}
 
-		priceMicroEUR, ok := sortPrices["EUR"]
-		if !ok || priceMicroEUR <= 0 {
+		sortPriceEUR, ok := sortPrices["EUR"]
+		if !ok || sortPriceEUR <= 0 {
 			return nil, fmt.Errorf("EUR monthly price not found for %s", name)
 		}
-		// data-sort-prices contains the regular monthly net catalog price. The
-		// visible marketing prices on the page are discounted 24-month effective rates.
-		priceEUR := float64(priceMicroEUR) / 1_000_000.0
+		// data-sort-prices contains the regular monthly net catalog price in
+		// micro-EUR. The site sometimes emits float noise (e.g. 8300000.000000001),
+		// so round to the nearest micro-unit. The visible marketing prices on the
+		// page are discounted 24-month effective rates.
+		priceEUR := math.Round(sortPriceEUR) / 1_000_000.0
 
 		schemaPrice, ok := schemaPrices[name]
 		if !ok {

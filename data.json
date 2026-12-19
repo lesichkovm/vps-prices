@@ -1,210 +1,12 @@
 [
   {
-    "provider": "RackNerd",
-    "memory": "0.5",
-    "cpu": "1",
-    "disk": "30",
-    "price": "2.25",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr (IPv6)",
-    "memory": "0.5",
-    "cpu": "1",
-    "disk": "10",
-    "price": "2.50",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "30",
-    "price": "2.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "3",
-    "cpu": "1",
-    "disk": "40",
-    "price": "3.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "0.5",
-    "cpu": "1",
-    "disk": "10",
-    "price": "3.50",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "0.5",
-    "cpu": "1",
-    "disk": "10",
-    "price": "4.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "20",
-    "price": "4.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "OVH",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "40",
-    "price": "3.31",
-    "currency": "gbp",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "60",
-    "price": "4.50",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "25",
-    "price": "4.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
     "provider": "AWS Lightsail",
     "memory": "0.5",
     "cpu": "2",
     "disk": "20",
     "price": "5.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "25",
-    "price": "5.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "25",
-    "price": "5.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "20",
-    "price": "4.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "60",
-    "price": "5.88",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "40",
-    "price": "5.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "100",
-    "price": "5.50",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "25",
-    "price": "6.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "IONOS",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "60",
-    "price": "6.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "20",
-    "price": "6.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "20",
-    "price": "5.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "25",
-    "price": "6.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Netcup",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "64",
-    "price": "6.44",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -213,115 +15,7 @@
     "disk": "40",
     "price": "7.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "1",
-    "cpu": "1",
-    "disk": "25",
-    "price": "7.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "30",
-    "price": "6.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "6",
-    "cpu": "3",
-    "disk": "75",
-    "price": "7.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "6",
-    "cpu": "3",
-    "disk": "100",
-    "price": "7.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "12",
-    "cpu": "6",
-    "disk": "200",
-    "price": "7.50",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "OVH",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "75",
-    "price": "6.29",
-    "currency": "gbp",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "4",
-    "cpu": "4",
-    "disk": "100",
-    "price": "9.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "30",
-    "price": "9.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "80",
-    "price": "8.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "30",
-    "price": "9.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "55",
-    "price": "10.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "OVH",
-    "memory": "12",
-    "cpu": "6",
-    "disk": "100",
-    "price": "9.01",
-    "currency": "gbp",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -330,250 +24,7 @@
     "disk": "60",
     "price": "12.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "50",
-    "price": "12.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "50",
-    "price": "12.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "40",
-    "price": "11.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Netcup",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "128",
-    "price": "11.68",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "140",
-    "price": "12.72",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "12",
-    "cpu": "6",
-    "disk": "180",
-    "price": "12.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "40",
-    "price": "13.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "2",
-    "cpu": "1",
-    "disk": "50",
-    "price": "13.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "100",
-    "price": "12.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "4",
-    "cpu": "4",
-    "disk": "35",
-    "price": "13.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "IONOS",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "120",
-    "price": "14.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "65",
-    "price": "15.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "24",
-    "cpu": "8",
-    "disk": "300",
-    "price": "14.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "4",
-    "cpu": "3",
-    "disk": "40",
-    "price": "14.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "8",
-    "cpu": "2",
-    "disk": "40",
-    "price": "16.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "160",
-    "price": "15.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "1",
-    "cpu": "2",
-    "disk": "50",
-    "price": "17.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "8",
-    "cpu": "8",
-    "disk": "200",
-    "price": "18.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "2",
-    "cpu": "2",
-    "disk": "60",
-    "price": "18.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "10",
-    "cpu": "5",
-    "disk": "150",
-    "price": "17.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hostinger",
-    "memory": "4",
-    "cpu": "1",
-    "disk": "50",
-    "price": "19.49",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "50",
-    "price": "19.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "20.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "2",
-    "cpu": "3",
-    "disk": "75",
-    "price": "20.59",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "19.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "OVH",
-    "memory": "24",
-    "cpu": "8",
-    "disk": "200",
-    "price": "17.34",
-    "currency": "gbp",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "18",
-    "cpu": "8",
-    "disk": "240",
-    "price": "23.48",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -582,259 +33,7 @@
     "disk": "80",
     "price": "24.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "24.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "24.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Netcup",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "256",
-    "price": "22.12",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hostinger",
-    "memory": "8",
-    "cpu": "2",
-    "disk": "100",
-    "price": "24.49",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "4",
-    "cpu": "4",
-    "disk": "130",
-    "price": "24.59",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "IONOS",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "240",
-    "price": "25.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "100",
-    "price": "23.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "50",
-    "price": "26.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "4",
-    "cpu": "2",
-    "disk": "80",
-    "price": "26.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "48",
-    "cpu": "12",
-    "disk": "400",
-    "price": "25.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "14",
-    "cpu": "6",
-    "disk": "200",
-    "price": "25.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "6",
-    "cpu": "5",
-    "disk": "170",
-    "price": "27.59",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "8",
-    "cpu": "8",
-    "disk": "60",
-    "price": "27.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "24",
-    "cpu": "8",
-    "disk": "280",
-    "price": "27.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "12",
-    "cpu": "8",
-    "disk": "400",
-    "price": "29.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "16",
-    "cpu": "4",
-    "disk": "70",
-    "price": "31.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "28",
-    "cpu": "10",
-    "disk": "320",
-    "price": "31.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "320",
-    "price": "29.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "18",
-    "cpu": "7",
-    "disk": "250",
-    "price": "30.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "8",
-    "cpu": "6",
-    "disk": "220",
-    "price": "36.59",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "160",
-    "price": "35.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "80",
-    "price": "39.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "16",
-    "cpu": "12",
-    "disk": "500",
-    "price": "40.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "160",
-    "price": "40.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "64",
-    "cpu": "16",
-    "disk": "500",
-    "price": "37.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Netcup",
-    "memory": "32",
-    "cpu": "12",
-    "disk": "512",
-    "price": "37.61",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hostinger",
-    "memory": "16",
-    "cpu": "4",
-    "disk": "200",
-    "price": "42.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "40",
-    "cpu": "10",
-    "disk": "300",
-    "price": "40.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -843,160 +42,7 @@
     "disk": "160",
     "price": "44.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "IONOS",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "480",
-    "price": "47.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "160",
-    "price": "48.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "160",
-    "price": "48.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "160",
-    "price": "46.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Kamatera",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "100",
-    "price": "52.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "8",
-    "cpu": "4",
-    "disk": "160",
-    "price": "52.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Contabo",
-    "memory": "96",
-    "cpu": "18",
-    "disk": "600",
-    "price": "49.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "RackNerd",
-    "memory": "12",
-    "cpu": "7",
-    "disk": "300",
-    "price": "55.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Netcup",
-    "memory": "64",
-    "cpu": "16",
-    "disk": "1024",
-    "price": "55.89",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "VPSMart",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "400",
-    "price": "62.61",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "24",
-    "cpu": "12",
-    "disk": "120",
-    "price": "69.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "120",
-    "price": "69.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hostinger",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "400",
-    "price": "73.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "320",
-    "price": "69.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "eVPS",
-    "memory": "80",
-    "cpu": "16",
-    "disk": "400",
-    "price": "70.00",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "1000",
-    "price": "77.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "16",
-    "cpu": "6",
-    "disk": "320",
-    "price": "80.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -1005,88 +51,7 @@
     "disk": "320",
     "price": "84.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Raff Technologies",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "160",
-    "price": "89.99",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "DigitalOcean",
-    "memory": "16",
-    "cpu": "8",
-    "disk": "320",
-    "price": "96.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "16",
-    "cpu": "6",
-    "disk": "320",
-    "price": "96.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Scaleway",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "320",
-    "price": "89.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "16",
-    "cpu": "6",
-    "disk": "320",
-    "price": "104.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "24",
-    "cpu": "12",
-    "disk": "480",
-    "price": "100.49",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Hetzner",
-    "memory": "32",
-    "cpu": "16",
-    "disk": "640",
-    "price": "129.99",
-    "currency": "eur",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "CloudFanatic",
-    "memory": "64",
-    "cpu": "24",
-    "disk": "2000",
-    "price": "157.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "640",
-    "price": "160.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -1095,34 +60,7 @@
     "disk": "640",
     "price": "164.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Linode",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "640",
-    "price": "192.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "UpCloud",
-    "memory": "32",
-    "cpu": "8",
-    "disk": "640",
-    "price": "208.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "64",
-    "cpu": "16",
-    "disk": "1280",
-    "price": "320.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "AWS Lightsail",
@@ -1131,7 +69,421 @@
     "disk": "1280",
     "price": "384.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "30",
+    "price": "2.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "60",
+    "price": "4.50",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "4",
+    "cpu": "4",
+    "disk": "100",
+    "price": "9.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "8",
+    "cpu": "8",
+    "disk": "200",
+    "price": "18.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "12",
+    "cpu": "8",
+    "disk": "400",
+    "price": "29.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "16",
+    "cpu": "12",
+    "disk": "500",
+    "price": "40.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "1000",
+    "price": "77.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "CloudFanatic",
+    "memory": "64",
+    "cpu": "24",
+    "disk": "2000",
+    "price": "157.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "0.5",
+    "cpu": "1",
+    "disk": "10",
+    "price": "4.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "25",
+    "price": "6.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "50",
+    "price": "12.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "60",
+    "price": "18.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "80",
+    "price": "24.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "160",
+    "price": "48.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "DigitalOcean",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "320",
+    "price": "96.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "20",
+    "price": "5.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "40",
+    "price": "11.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "40",
+    "price": "5.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "80",
+    "price": "19.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "80",
+    "price": "8.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "160",
+    "price": "35.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "160",
+    "price": "15.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "320",
+    "price": "69.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "24",
+    "cpu": "12",
+    "disk": "480",
+    "price": "100.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "320",
+    "price": "29.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hetzner",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "640",
+    "price": "129.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hostinger",
+    "memory": "4",
+    "cpu": "1",
+    "disk": "50",
+    "price": "19.49",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hostinger",
+    "memory": "8",
+    "cpu": "2",
+    "disk": "100",
+    "price": "24.49",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hostinger",
+    "memory": "16",
+    "cpu": "4",
+    "disk": "200",
+    "price": "42.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Hostinger",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "400",
+    "price": "73.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "IONOS",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "60",
+    "price": "6.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "IONOS",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "120",
+    "price": "14.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "IONOS",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "240",
+    "price": "25.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "IONOS",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "480",
+    "price": "47.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "20",
+    "price": "4.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "20",
+    "price": "6.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "30",
+    "price": "9.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "40",
+    "price": "13.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "50",
+    "price": "26.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Kamatera",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "100",
+    "price": "52.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "25",
+    "price": "5.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "50",
+    "price": "12.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "80",
+    "price": "24.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "160",
+    "price": "48.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "16",
+    "cpu": "6",
+    "disk": "320",
+    "price": "96.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Linode",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "640",
+    "price": "192.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "Linode",
@@ -1140,7 +492,7 @@
     "disk": "1280",
     "price": "384.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "Linode",
@@ -1149,16 +501,7 @@
     "disk": "1920",
     "price": "576.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
-  },
-  {
-    "provider": "Vultr",
-    "memory": "96",
-    "cpu": "24",
-    "disk": "1600",
-    "price": "640.00",
-    "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "Linode",
@@ -1167,7 +510,7 @@
     "disk": "2560",
     "price": "768.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
   },
   {
     "provider": "Linode",
@@ -1176,6 +519,663 @@
     "disk": "3840",
     "price": "1152.00",
     "currency": "usd",
-    "updated_at": "2026-12-03"
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Netcup",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "64",
+    "price": "6.44",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Netcup",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "128",
+    "price": "11.68",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Netcup",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "256",
+    "price": "22.12",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Netcup",
+    "memory": "32",
+    "cpu": "12",
+    "disk": "512",
+    "price": "37.61",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Netcup",
+    "memory": "64",
+    "cpu": "16",
+    "disk": "1024",
+    "price": "55.89",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "OVH",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "40",
+    "price": "3.31",
+    "currency": "gbp",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "OVH",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "75",
+    "price": "6.29",
+    "currency": "gbp",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "OVH",
+    "memory": "12",
+    "cpu": "6",
+    "disk": "100",
+    "price": "9.01",
+    "currency": "gbp",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "OVH",
+    "memory": "24",
+    "cpu": "8",
+    "disk": "200",
+    "price": "17.34",
+    "currency": "gbp",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "0.5",
+    "cpu": "1",
+    "disk": "30",
+    "price": "2.25",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "1",
+    "cpu": "2",
+    "disk": "50",
+    "price": "17.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "2",
+    "cpu": "3",
+    "disk": "75",
+    "price": "20.59",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "4",
+    "cpu": "4",
+    "disk": "130",
+    "price": "24.59",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "6",
+    "cpu": "5",
+    "disk": "170",
+    "price": "27.59",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "8",
+    "cpu": "6",
+    "disk": "220",
+    "price": "36.59",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "RackNerd",
+    "memory": "12",
+    "cpu": "7",
+    "disk": "300",
+    "price": "55.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "25",
+    "price": "4.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "25",
+    "price": "6.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "30",
+    "price": "9.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "4",
+    "cpu": "4",
+    "disk": "35",
+    "price": "13.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "8",
+    "cpu": "2",
+    "disk": "40",
+    "price": "16.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "50",
+    "price": "19.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "8",
+    "cpu": "8",
+    "disk": "60",
+    "price": "27.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "16",
+    "cpu": "4",
+    "disk": "70",
+    "price": "31.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "80",
+    "price": "39.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "24",
+    "cpu": "12",
+    "disk": "120",
+    "price": "69.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "120",
+    "price": "69.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Raff Technologies",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "160",
+    "price": "89.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "20",
+    "price": "4.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "30",
+    "price": "6.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "4",
+    "cpu": "3",
+    "disk": "40",
+    "price": "14.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "100",
+    "price": "23.49",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "16",
+    "cpu": "8",
+    "disk": "160",
+    "price": "46.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Scaleway",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "320",
+    "price": "89.99",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "25",
+    "price": "7.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "50",
+    "price": "13.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "80",
+    "price": "26.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "160",
+    "price": "52.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "16",
+    "cpu": "6",
+    "disk": "320",
+    "price": "104.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "UpCloud",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "640",
+    "price": "208.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "60",
+    "price": "5.88",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "6",
+    "cpu": "3",
+    "disk": "100",
+    "price": "7.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "140",
+    "price": "12.72",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "12",
+    "cpu": "6",
+    "disk": "180",
+    "price": "12.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "18",
+    "cpu": "8",
+    "disk": "240",
+    "price": "23.48",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "24",
+    "cpu": "8",
+    "disk": "280",
+    "price": "27.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "28",
+    "cpu": "10",
+    "disk": "320",
+    "price": "31.99",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "VPSMart",
+    "memory": "32",
+    "cpu": "16",
+    "disk": "400",
+    "price": "62.61",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "0.5",
+    "cpu": "1",
+    "disk": "10",
+    "price": "3.50",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "1",
+    "cpu": "1",
+    "disk": "25",
+    "price": "5.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "2",
+    "cpu": "1",
+    "disk": "55",
+    "price": "10.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "2",
+    "cpu": "2",
+    "disk": "65",
+    "price": "15.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "4",
+    "cpu": "2",
+    "disk": "80",
+    "price": "20.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "160",
+    "price": "40.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "16",
+    "cpu": "6",
+    "disk": "320",
+    "price": "80.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "32",
+    "cpu": "8",
+    "disk": "640",
+    "price": "160.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "64",
+    "cpu": "16",
+    "disk": "1280",
+    "price": "320.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr",
+    "memory": "96",
+    "cpu": "24",
+    "disk": "1600",
+    "price": "640.00",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Vultr (IPv6)",
+    "memory": "0.5",
+    "cpu": "1",
+    "disk": "10",
+    "price": "2.50",
+    "currency": "usd",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "3",
+    "cpu": "1",
+    "disk": "40",
+    "price": "3.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "6",
+    "cpu": "3",
+    "disk": "75",
+    "price": "7.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "100",
+    "price": "12.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "10",
+    "cpu": "5",
+    "disk": "150",
+    "price": "17.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "14",
+    "cpu": "6",
+    "disk": "200",
+    "price": "25.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "18",
+    "cpu": "7",
+    "disk": "250",
+    "price": "30.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "40",
+    "cpu": "10",
+    "disk": "300",
+    "price": "40.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "eVPS",
+    "memory": "80",
+    "cpu": "16",
+    "disk": "400",
+    "price": "70.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "8",
+    "cpu": "4",
+    "disk": "100",
+    "price": "6.40",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "12",
+    "cpu": "6",
+    "disk": "200",
+    "price": "8.30",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "24",
+    "cpu": "8",
+    "disk": "300",
+    "price": "15.50",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "48",
+    "cpu": "12",
+    "disk": "400",
+    "price": "27.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "64",
+    "cpu": "16",
+    "disk": "500",
+    "price": "40.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
+  },
+  {
+    "provider": "Contabo",
+    "memory": "96",
+    "cpu": "18",
+    "disk": "600",
+    "price": "52.00",
+    "currency": "eur",
+    "updated_at": "2026-12-19"
   }
 ]

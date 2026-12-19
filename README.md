@@ -15,10 +15,10 @@ Choosing a VPS can be overwhelming due to varying specs, tier structures, and pr
 ### Currency Standardization
 
 <!-- FX-RATES:START -->
-To allow a fair, apples-to-apples comparison across all providers, all prices originally quoted in Euros (EUR) or British Pounds (GBP) are converted to US Dollars (USD). The exchange rates fetched on 2026-12-02 from European Central Bank are:
+To allow a fair, apples-to-apples comparison across all providers, all prices originally quoted in Euros (EUR) or British Pounds (GBP) are converted to US Dollars (USD). The exchange rates fetched on 2026-12-18 from European Central Bank are:
 
-- **1 EUR = 1.09 USD**
-- **1 GBP = 1.30 USD**
+- **1 EUR = 1.07 USD**
+- **1 GBP = 1.28 USD**
 <!-- FX-RATES:END -->
 
 ## Researched Providers
