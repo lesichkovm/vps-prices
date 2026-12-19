@@ -49,6 +49,15 @@ When adding or changing a provider:
 7. Consider updating `ExpectedProviders` in `internal/validator/validator.go`.
 8. Add offline fixtures in `testdata/` and tests in `internal/providers/providers_test.go`.
 
+## Agentic Desk MCP
+
+This repo is linked to an Agentic Desk project ("VPS Prices") via the `agentic-desk` MCP server.
+
+- Credentials live in `.env` at the repo root (gitignored — never commit it). It contains `AGENTIC_DESK_PROJECT` (project UUID) and `AGENTIC_DESK_API_KEY`.
+- To use the MCP: read that file, call `auth_login(project, api_key)` on the `agentic-desk` server to get a short-lived `token` (~56 min), then pass `token` on every subsequent call. Re-login on "unauthorized"/expiry.
+- After login, call `help_get` for the live manual (entities, transitions, bootstrap steps). Call `startup_get`/`help_get(section='session')` for session instructions, active rules, and approved SOPs.
+- Do not commit credentials; keep them only in that user-level config file.
+
 ## Important Caveats
 
 - `VPSMart` is registered and present in `data.json`, but currently has no explicit `getSourceType` case and is absent from `ExpectedProviders` in `internal/validator`.
