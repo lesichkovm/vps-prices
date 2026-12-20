@@ -65,3 +65,13 @@ This repo is linked to an Agentic Desk project ("VPS Prices") via the `agentic-d
 - The update runner sorts output using the internal `USDPrice` field. Existing rows loaded from `data.json` have zero values for that internal field, so retained providers can sort before newly fetched providers even when their real prices are higher.
 - The frontend has hardcoded JavaScript exchange rates in `index.html`; the generator updates visible pre-rendered content but does not appear to rewrite those JavaScript rate constants.
 - `data.json` stores original-currency prices. Conversion to USD happens in display/reporting logic using the `currency` field.
+
+## Managed Databases Page (manual maintenance)
+
+`managed-databases.html` + `managed-databases.json` compare managed SQL database pricing. This page is **not** part of the Go updater — it is maintained manually on user request.
+
+- Providers covered: Neon, Supabase, PlanetScale, Aiven, Crunchy Bridge, Render, Railway, MariaDB Cloud, TigerData, DigitalOcean, AWS RDS, Azure Database, Google Cloud SQL.
+- Engines: PostgreSQL, MySQL, MySQL (Vitess), MariaDB.
+- Each row: `provider, engine, plan, type (provisioned|serverless), vcpu, memory, storage, price, currency, price_note, source_url, updated_at`. All prices are monthly USD; hyperscalers are compute-only single-AZ on-demand rates.
+- Update workflow: when the user asks for a refresh, re-check each provider's official pricing page (some support `.md` suffixes for clean markdown, e.g. `planetscale.com/pricing.md`, `aiven.io/pricing.md`), update rows and `updated_at` in `managed-databases.json`, and bump the verification date in the alert banner in `managed-databases.html`.
+- Research notes: Tembo pivoted to AI agents (no longer a managed Postgres service); Xata joined ClickHouse and no longer publishes pricing — both were intentionally excluded. Aiven MySQL pricing was unconfirmed at creation time. Railway is usage-based only. Serverless plans use the price field for the minimum/plan fee with details in `price_note`.
