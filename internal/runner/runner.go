@@ -30,7 +30,7 @@ func getSourceType(pName string) string {
 	switch pName {
 	case "AWS Lightsail":
 		return "bulk file"
-	case "Linode", "OVH", "Scaleway", "Vultr":
+	case "Linode", "OVH", "Scaleway", "TovaHub", "Vultr":
 		return "API"
 	case "Hetzner":
 		return "HTML / public data"
@@ -73,6 +73,8 @@ func getProviderSlug(pName string) string {
 		return "raff_technologies"
 	case "Scaleway":
 		return "scaleway"
+	case "TovaHub":
+		return "tovahub"
 	case "UpCloud":
 		return "upcloud"
 	case "Vultr":
