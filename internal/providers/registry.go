@@ -24,6 +24,7 @@ func GetAllProviders(timeout time.Duration) []model.Provider {
 		NewRackNerdProvider(client, ""),
 		NewRaffProvider(client, ""),
 		NewScalewayProvider(client, ""),
+		NewTovaHubProvider(client, ""),
 		NewUpCloudProvider(client, ""),
 		NewVPSMartProvider(client, ""),
 		NewVultrProvider(client, ""),
