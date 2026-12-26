@@ -1,0 +1,22 @@
+{
+  "code": "ok",
+  "data": {
+    "plans": [
+      {
+        "planId": "V153", "region": "EU", "family": "core", "status": "active",
+        "cpu": 4, "memoryMb": 8192, "storageGb": 100, "currency": "USD",
+        "periods": [{"months": 12, "usdAmount": "11880"}, {"months": 1, "usdAmount": "990"}]
+      },
+      {
+        "planId": "V154", "region": "EU", "family": "core", "status": "active",
+        "cpu": 6, "memoryMb": 12288, "storageGb": 200, "currency": "USD",
+        "periods": [{"months": 1, "usdAmount": "1490"}]
+      },
+      {
+        "planId": "V8", "region": "EU", "family": "vds", "status": "active",
+        "cpu": 6, "memoryMb": 24576, "storageGb": 180, "currency": "USD",
+        "periods": [{"months": 1, "usdAmount": "11300"}]
+      }
+    ]
+  }
+}
