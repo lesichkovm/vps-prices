@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -470,5 +471,49 @@ func TestOVHProvider(t *testing.T) {
 		if p.Price != expectedPrice {
 			t.Errorf("Plan %s expected price %s, got %s", p.PlanID, expectedPrice, p.Price)
 		}
+	}
+}
+
+func TestTovaHubProvider(t *testing.T) {
+	fixture := string(getFixture(t, "tovahub.json"))
+	client := NewHTTPClient(5 * time.Second)
+	for _, tc := range []struct{ name, from, to string }{
+		{"EU Core monthly", "", ""},
+		{"wrong region", "EU", "US-central"},
+		{"wrong currency", "USD", "EUR"},
+		{"annual only", `"months": 1,`, `"months": 24,`},
+		{"two monthly prices", `"months": 12,`, `"months": 1,`},
+		{"non-integer cents", "990", "9.90"},
+		{"zero price in second plan", "1490", "0"},
+		{"no active Core plans", "core", "vds"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data := fixture
+			if tc.from != "" {
+				data = strings.ReplaceAll(data, tc.from, tc.to)
+			}
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = w.Write([]byte(data))
+			}))
+			defer server.Close()
+
+			plans, err := NewTovaHubProvider(client, server.URL).Fetch(t.Context())
+			if tc.from != "" {
+				if err == nil || len(plans) != 0 {
+					t.Fatalf("wanted a catalog error with no partial results, got %v, %v", plans, err)
+				}
+				return
+			}
+			if err != nil || len(plans) != 2 {
+				t.Fatalf("expected two Core plans, got %v, %v", plans, err)
+			}
+			p := plans[0]
+			if p.Provider != "TovaHub" || p.PlanID != "V153" || p.CPU != "4" ||
+				p.Memory != "8" || p.Disk != "100" || p.Currency != "usd" || p.Price != "9.90" ||
+				p.OriginalPrice != 9.90 || p.USDPrice != 9.90 || plans[1].Price != "14.90" {
+				t.Fatalf("unexpected monthly plans: %+v", plans)
+			}
+		})
 	}
 }

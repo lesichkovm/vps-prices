@@ -40,6 +40,7 @@ Below is the list of VPS hosting providers included in our comparison along with
 - [RackNerd](https://www.racknerd.com/)
 - [Raff Technologies](https://rafftechnologies.com/)
 - [Scaleway](https://www.scaleway.com/)
+- [TovaHub](https://tovahub.com/pricing/) (EU Core, one month)
 - [UpCloud](https://upcloud.com/)
 - [VPSMart](https://www.vps-mart.com/pricing)
 - [Vultr](https://www.vultr.com/)
